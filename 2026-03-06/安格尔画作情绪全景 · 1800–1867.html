@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<!-- saved from url=(0050)file:///Users/qunchi/Downloads/ingres_offline.html -->
+<html lang="zh"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>安格尔画作情绪全景 · 1800–1867</title>
+<style>
+@import url('data:text/css,');
+:root {
+  --bg:#0b0906; --surface:#13100c; --card:#1a1510; --border:#332820;
+  --gold:#c9a96e; --gold-light:#e8c98a; --gold-dim:#6a5030;
+  --cream:#f0e6d0; --muted:#7a6a50; --text:#ccc0a0;
+  --p1:#c9a96e; --p2:#7a9ab8; --p3:#8ab87a; --p4:#b87a7a; --p5:#9a7ab8;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:'Hiragino Sans GB','Microsoft YaHei','PingFang SC','SimHei',
+    'Helvetica Neue',Arial,sans-serif;
+  font-size:13px; min-height:100vh; overflow-x:hidden;
+}
+
+/* ── HEADER ── */
+header{
+  padding:52px 56px 40px; border-bottom:1px solid var(--border);
+  display:grid; grid-template-columns:1fr auto; align-items:end; gap:32px;
+  position:relative;
+}
+header::after{content:'';position:absolute;bottom:-1px;left:56px;width:90px;height:2px;background:var(--gold);}
+.h-eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:10px;}
+.h-title{font-size:clamp(28px,4vw,48px);color:var(--cream);line-height:1.1;font-weight:300;letter-spacing:-0.5px;}
+.h-meta{text-align:right;font-size:10px;letter-spacing:2px;color:var(--muted);line-height:2.2;text-transform:uppercase;}
+
+/* ── STATS ── */
+.stats-row{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--border);}
+.stat{padding:24px 32px;border-right:1px solid var(--border);}
+.stat:last-child{border-right:none;}
+.stat-n{font-size:34px;font-weight:300;color:var(--gold-light);line-height:1;}
+.stat-l{font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-top:5px;}
+
+/* ── FILTER ── */
+.filter-bar{display:flex;align-items:stretch;border-bottom:1px solid var(--border);overflow-x:auto;}
+.fbtn{
+  padding:14px 24px;font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);background:none;border:none;border-right:1px solid var(--border);
+  cursor:pointer;transition:all .2s;white-space:nowrap;
+  font-family:inherit; position:relative;
+}
+.fbtn:hover{color:var(--gold);background:rgba(201,169,110,.05);}
+.fbtn.active{color:var(--cream);background:rgba(201,169,110,.09);}
+.fbtn.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);}
+.pdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:middle;}
+
+/* ── CHARTS ── */
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border);}
+.panel{padding:36px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);}
+.panel.full{grid-column:1/-1;border-right:none;}
+.panel:nth-child(even):not(.full){border-right:none;}
+.plabel{
+  font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;
+  margin-bottom:20px;display:flex;align-items:center;gap:12px;
+}
+.plabel::after{content:'';flex:1;height:1px;background:var(--border);}
+canvas.chart{display:block;width:100%;}
+
+/* ── DETAIL ── */
+.detail-wrap{padding:36px;display:none;border-bottom:1px solid var(--border);}
+.detail-wrap.visible{display:block;animation:fadeUp .35s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.d-title{font-size:26px;color:var(--cream);font-weight:300;margin-bottom:4px;}
+.d-sub{font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:24px;}
+.detail-grid{display:grid;grid-template-columns:1fr 260px;gap:36px;}
+.d-bars{display:grid;grid-template-columns:1fr 1fr;gap:12px 36px;}
+.d-bar{display:flex;flex-direction:column;gap:4px;}
+.d-bar-head{display:flex;justify-content:space-between;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;}
+.d-bar-head .dn{color:var(--muted);}
+.d-bar-head .dv{color:var(--gold);font-size:12px;letter-spacing:0;}
+.d-track{height:6px;background:var(--border);}
+.d-fill{height:100%;transition:width .7s cubic-bezier(.16,1,.3,1);}
+.d-meta{display:flex;flex-direction:column;gap:16px;}
+.m-block{border-left:2px solid var(--border);padding-left:14px;}
+.m-label{font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:3px;}
+.m-val{font-size:20px;color:var(--cream);font-weight:300;}
+.v-meter{height:7px;background:linear-gradient(to right,#8a3028,#2a2018,#3a7a3a);margin-top:7px;position:relative;}
+.v-dot{position:absolute;top:-4px;width:15px;height:15px;background:var(--gold);border-radius:50%;transform:translateX(-50%);transition:left .7s cubic-bezier(.16,1,.3,1);}
+
+/* ── CARDS ── */
+.paintings-wrap{padding:36px;border-bottom:1px solid var(--border);}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:16px;}
+.pcard{
+  background:var(--card);border:1px solid var(--border);
+  padding:16px;cursor:pointer;transition:all .25s;
+  position:relative;overflow:hidden;
+}
+.pcard::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;transition:height .3s;}
+.pcard:hover{border-color:var(--gold-dim);transform:translateY(-2px);}
+.pcard:hover::before,.pcard.active::before{height:100%;}
+.pcard.active{border-color:var(--gold);}
+.pcard.hidden{display:none;}
+.c-period{font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+.c-title{font-size:12px;color:var(--cream);line-height:1.4;margin-bottom:10px;}
+.ebar{display:flex;align-items:center;gap:7px;margin-bottom:3px;}
+.ebar-name{font-size:9px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;width:44px;flex-shrink:0;}
+.ebar-track{flex:1;height:3px;background:var(--border);}
+.ebar-fill{height:100%;}
+.c-valence{margin-top:9px;padding-top:8px;border-top:1px solid var(--border);font-size:9px;letter-spacing:1.5px;color:var(--muted);display:flex;justify-content:space-between;}
+.c-vnum{font-size:13px;color:var(--gold);}
+
+/* ── FOOTER ── */
+footer{padding:24px 56px;font-size:9px;letter-spacing:2px;color:var(--gold-dim);text-transform:uppercase;display:flex;justify-content:space-between;border-top:1px solid var(--border);}
+
+/* ── TOOLTIP ── */
+#tooltip{
+  position:fixed;pointer-events:none;background:#1e1812;
+  border:1px solid var(--border);padding:10px 14px;
+  font-size:11px;color:var(--cream);max-width:280px;
+  line-height:1.6;z-index:100;display:none;
+}
+
+@media(max-width:860px){
+  header{padding:32px 20px 28px;grid-template-columns:1fr;}
+  .stats-row{grid-template-columns:repeat(3,1fr);}
+  .charts-grid{grid-template-columns:1fr;}
+  .panel,.panel.full{border-right:none;}
+  .paintings-wrap,.detail-wrap{padding:20px;}
+  .detail-grid{grid-template-columns:1fr;}
+  footer{padding:16px 20px;flex-direction:column;gap:6px;}
+}
+</style>
+</head>
+<body>
+<div id="tooltip" style="display: none; left: 851px; top: 438px;"><b>Portrait of Baronne de Rothschild</b><br>1848 · 巴黎 1841–1867<br><br>快乐: 33.9%<br>蔑视: 6.2%<br>愤怒: 6.2%</div>
+
+<header>
+  <div>
+    <div class="h-eyebrow">Jean-Auguste-Dominique Ingres · Facial Emotion Analysis</div>
+    <div class="h-title">安格尔画作情绪全景图谱</div>
+  </div>
+  <div class="h-meta">
+    <div>五个创作时期</div>
+    <div>1800 — 1867</div>
+    <div>54 幅有效分析画作</div>
+    <div style="margin-top:4px;color:var(--gold-dim)">FaceReader · EastAsian Model</div>
+  </div>
+</header>
+
+<div class="stats-row">
+  <div class="stat"><div class="stat-n">54</div><div class="stat-l">有效分析画作</div></div>
+  <div class="stat"><div class="stat-n" id="sn">59%</div><div class="stat-l">平均中性情绪</div></div>
+  <div class="stat"><div class="stat-n" id="sv">-0.247</div><div class="stat-l">平均情感效价</div></div>
+  <div class="stat"><div class="stat-n" id="sd">愤怒</div><div class="stat-l">最突出非中性情绪</div></div>
+  <div class="stat"><div class="stat-n" id="sq">88%</div><div class="stat-l">平均分析质量</div></div>
+</div>
+
+<div class="filter-bar" id="filterBar">
+  <button class="fbtn active" data-period="all"><span class="pdot" style="background:var(--gold)"></span>全部时期</button>
+  <button class="fbtn" data-period="Paris_1800-1806"><span class="pdot" style="background:var(--p1)"></span>巴黎 1800–1806</button>
+  <button class="fbtn" data-period="Italy_1806-1824"><span class="pdot" style="background:var(--p2)"></span>意大利 1806–1824</button>
+  <button class="fbtn" data-period="Paris_1824-1834"><span class="pdot" style="background:var(--p3)"></span>巴黎 1824–1834</button>
+  <button class="fbtn" data-period="Rome_1834-1841"><span class="pdot" style="background:var(--p4)"></span>罗马 1834–1841</button>
+  <button class="fbtn" data-period="Paris_1841-1867"><span class="pdot" style="background:var(--p5)"></span>巴黎 1841–1867</button>
+</div>
+
+<div class="charts-grid">
+  <div class="panel">
+    <div class="plabel">情绪分布 · 各画作堆叠对比</div>
+    <canvas class="chart" id="barCanvas" width="883" height="540" style="width: 883px; height: 540px;"></canvas>
+  </div>
+  <div class="panel">
+    <div class="plabel">情感空间 · Valence × Arousal</div>
+    <canvas class="chart" id="scatterCanvas" width="884" height="300" style="width: 884px; height: 300px;"></canvas>
+  </div>
+  <div class="panel full">
+    <div class="plabel">时间轴 · 各年代情绪均值趋势（全数据）</div>
+    <canvas class="chart" id="lineCanvas" width="1840" height="200" style="width: 1840px; height: 200px;"></canvas>
+  </div>
+</div>
+
+<div class="detail-wrap" id="detailWrap">
+  <div class="plabel">画作详细分析</div>
+  <div class="d-title" id="dTitle">—</div>
+  <div class="d-sub" id="dSub">—</div>
+  <div class="detail-grid">
+    <div class="d-bars" id="dBars"></div>
+    <div class="d-meta" id="dMeta"></div>
+  </div>
+</div>
+
+<div class="paintings-wrap">
+  <div class="plabel">点击画作卡片查看详情</div>
+  <div class="pgrid" id="grid"><div class="pcard" data-idx="0" style="--pc: #c9a96e;">
+      <style>.pcard[data-idx="0"]::before{background:#c9a96e}</style>
+      <div class="c-period" style="color:#c9a96e">巴黎 1800–1806</div>
+      <div class="c-title">Portrait of Talma</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:60.6%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:1.8%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:7.7%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:9.6%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:3.1%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.079</span></div></div><div class="pcard" data-idx="1" style="--pc: #c9a96e;">
+      <style>.pcard[data-idx="1"]::before{background:#c9a96e}</style>
+      <div class="c-period" style="color:#c9a96e">巴黎 1800–1806</div>
+      <div class="c-title">Portrait of Couderc-Gentillon</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:89.7%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.4%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:1.6%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:4.1%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:16.1%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.037</span></div></div><div class="pcard" data-idx="2" style="--pc: #c9a96e;">
+      <style>.pcard[data-idx="2"]::before{background:#c9a96e}</style>
+      <div class="c-period" style="color:#c9a96e">巴黎 1800–1806</div>
+      <div class="c-title">Pierre-Francois Bernier</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:42.0%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.0%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:20.2%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:3.5%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:9.4%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.201</span></div></div><div class="pcard" data-idx="3" style="--pc: #c9a96e;">
+      <style>.pcard[data-idx="3"]::before{background:#c9a96e}</style>
+      <div class="c-period" style="color:#c9a96e">巴黎 1800–1806</div>
+      <div class="c-title">comtessedelarue</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:47.1%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.6%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:7.2%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:3.7%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:1.1%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.066</span></div></div><div class="pcard" data-idx="4" style="--pc: #c9a96e;">
+      <style>.pcard[data-idx="4"]::before{background:#c9a96e}</style>
+      <div class="c-period" style="color:#c9a96e">巴黎 1800–1806</div>
+      <div class="c-title">Portrait of Jean-Marie-Joseph Ingres, the Painters Father</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:50.4%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.9%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:2.8%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:71.8%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:5.0%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.709</span></div></div><div class="pcard" data-idx="5" style="--pc: #c9a96e;">
+      <style>.pcard[data-idx="5"]::before{background:#c9a96e}</style>
+      <div class="c-period" style="color:#c9a96e">巴黎 1800–1806</div>
+      <div class="c-title">Portrait of Jean-Pierre-François Gilibert</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:53.6%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:22.9%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:11.8%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:8.6%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:5.8%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.018</span></div></div><div class="pcard" data-idx="6" style="--pc: #c9a96e;">
+      <style>.pcard[data-idx="6"]::before{background:#c9a96e}</style>
+      <div class="c-period" style="color:#c9a96e">巴黎 1800–1806</div>
+      <div class="c-title">Portrait of Yong Man with an Earring</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:74.8%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.1%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:14.6%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:8.9%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:2.0%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.146</span></div></div><div class="pcard" data-idx="7" style="--pc: #c9a96e;">
+      <style>.pcard[data-idx="7"]::before{background:#c9a96e}</style>
+      <div class="c-period" style="color:#c9a96e">巴黎 1800–1806</div>
+      <div class="c-title">Self-Portrait Aged 24</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:78.2%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.1%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:16.0%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:13.1%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.7%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.159</span></div></div><div class="pcard" data-idx="8" style="--pc: #c9a96e;">
+      <style>.pcard[data-idx="8"]::before{background:#c9a96e}</style>
+      <div class="c-period" style="color:#c9a96e">巴黎 1800–1806</div>
+      <div class="c-title">Portrait of Philibert Rivière</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:44.6%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.3%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.2%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:3.4%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:10.8%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.031</span></div></div><div class="pcard" data-idx="9" style="--pc: #c9a96e;">
+      <style>.pcard[data-idx="9"]::before{background:#c9a96e}</style>
+      <div class="c-period" style="color:#c9a96e">巴黎 1800–1806</div>
+      <div class="c-title">The Engraver Desmarets</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:10.2%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.0%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.2%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:79.6%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:3.3%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.795</span></div></div><div class="pcard" data-idx="10" style="--pc: #c9a96e;">
+      <style>.pcard[data-idx="10"]::before{background:#c9a96e}</style>
+      <div class="c-period" style="color:#c9a96e">巴黎 1800–1806</div>
+      <div class="c-title">La Belle Zélie</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:41.3%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.3%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:5.1%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:17.5%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:13.2%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.172</span></div></div><div class="pcard" data-idx="11" style="--pc: #c9a96e;">
+      <style>.pcard[data-idx="11"]::before{background:#c9a96e}</style>
+      <div class="c-period" style="color:#c9a96e">巴黎 1800–1806</div>
+      <div class="c-title">Mademoiselle Caroline Rivière</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:20.1%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.1%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.0%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.5%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:10.7%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.602</span></div></div><div class="pcard" data-idx="12" style="--pc: #c9a96e;">
+      <style>.pcard[data-idx="12"]::before{background:#c9a96e}</style>
+      <div class="c-period" style="color:#c9a96e">巴黎 1800–1806</div>
+      <div class="c-title">Portrait of Baron Joseph-Pierre Vialetès</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:47.4%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.1%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.3%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:1.6%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:3.7%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.052</span></div></div><div class="pcard" data-idx="13" style="--pc: #7a9ab8;">
+      <style>.pcard[data-idx="13"]::before{background:#7a9ab8}</style>
+      <div class="c-period" style="color:#7a9ab8">意大利 1806–1824</div>
+      <div class="c-title">Portrait of Dr. De France</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:88.8%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.8%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.3%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:1.4%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:6.7%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.215</span></div></div><div class="pcard" data-idx="14" style="--pc: #7a9ab8;">
+      <style>.pcard[data-idx="14"]::before{background:#7a9ab8}</style>
+      <div class="c-period" style="color:#7a9ab8">意大利 1806–1824</div>
+      <div class="c-title">Madame Ingres, the Painter's Wife</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:79.6%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:3.9%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:6.6%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:6.0%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:4.2%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.027</span></div></div><div class="pcard" data-idx="15" style="--pc: #7a9ab8;">
+      <style>.pcard[data-idx="15"]::before{background:#7a9ab8}</style>
+      <div class="c-period" style="color:#7a9ab8">意大利 1806–1824</div>
+      <div class="c-title">Portrait of François Marius Granet</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:19.5%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:4.2%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:6.2%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:61.8%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.3%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.576</span></div></div><div class="pcard" data-idx="16" style="--pc: #7a9ab8;">
+      <style>.pcard[data-idx="16"]::before{background:#7a9ab8}</style>
+      <div class="c-period" style="color:#7a9ab8">意大利 1806–1824</div>
+      <div class="c-title">Portrait of Madame Duvaucey (Musée Bonnat)</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:82.5%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:6.9%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:6.6%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:6.8%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:4.9%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">0.002</span></div></div><div class="pcard" data-idx="17" style="--pc: #7a9ab8;">
+      <style>.pcard[data-idx="17"]::before{background:#7a9ab8}</style>
+      <div class="c-period" style="color:#7a9ab8">意大利 1806–1824</div>
+      <div class="c-title">Portrait of Madame Duvaucey</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:96.1%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:7.6%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.4%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:4.3%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:1.4%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">0.033</span></div></div><div class="pcard" data-idx="18" style="--pc: #7a9ab8;">
+      <style>.pcard[data-idx="18"]::before{background:#7a9ab8}</style>
+      <div class="c-period" style="color:#7a9ab8">意大利 1806–1824</div>
+      <div class="c-title">Portrait of Charles Marcotte</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:23.6%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:3.3%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:5.8%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:4.4%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:1.8%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.767</span></div></div><div class="pcard" data-idx="19" style="--pc: #7a9ab8;">
+      <style>.pcard[data-idx="19"]::before{background:#7a9ab8}</style>
+      <div class="c-period" style="color:#7a9ab8">意大利 1806–1824</div>
+      <div class="c-title">Portrait of Joseph-Antoine Moltedo</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:76.2%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:1.4%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:5.6%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:7.8%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:6.6%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.065</span></div></div><div class="pcard" data-idx="20" style="--pc: #7a9ab8;">
+      <style>.pcard[data-idx="20"]::before{background:#7a9ab8}</style>
+      <div class="c-period" style="color:#7a9ab8">意大利 1806–1824</div>
+      <div class="c-title">Portrait of Charles-Joseph-Laurent Cordier</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:77.3%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:1.5%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:8.5%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:11.9%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:3.2%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.105</span></div></div><div class="pcard" data-idx="21" style="--pc: #7a9ab8;">
+      <style>.pcard[data-idx="21"]::before{background:#7a9ab8}</style>
+      <div class="c-period" style="color:#7a9ab8">意大利 1806–1824</div>
+      <div class="c-title">Portrait of Edmé Bochet</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:64.4%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.2%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:1.5%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:71.3%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:1.3%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.711</span></div></div><div class="pcard" data-idx="22" style="--pc: #7a9ab8;">
+      <style>.pcard[data-idx="22"]::before{background:#7a9ab8}</style>
+      <div class="c-period" style="color:#7a9ab8">意大利 1806–1824</div>
+      <div class="c-title">Portrait of Hippolyte-François Devillers</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:50.3%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:4.7%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:1.0%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:75.9%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:2.9%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.712</span></div></div><div class="pcard" data-idx="23" style="--pc: #7a9ab8;">
+      <style>.pcard[data-idx="23"]::before{background:#7a9ab8}</style>
+      <div class="c-period" style="color:#7a9ab8">意大利 1806–1824</div>
+      <div class="c-title">Portrait of Madame Panckoucke</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:76.8%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:3.7%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:4.5%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:10.5%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:2.5%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.067</span></div></div><div class="pcard" data-idx="24" style="--pc: #7a9ab8;">
+      <style>.pcard[data-idx="24"]::before{background:#7a9ab8}</style>
+      <div class="c-period" style="color:#7a9ab8">意大利 1806–1824</div>
+      <div class="c-title">Portrait of Monsieur de Norvins</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:59.3%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:10.5%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.2%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:59.6%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:2.1%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.490</span></div></div><div class="pcard" data-idx="25" style="--pc: #7a9ab8;">
+      <style>.pcard[data-idx="25"]::before{background:#7a9ab8}</style>
+      <div class="c-period" style="color:#7a9ab8">意大利 1806–1824</div>
+      <div class="c-title">Portrait of Paul Lemoyne</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:40.7%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.1%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:24.9%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:54.7%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.4%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.546</span></div></div><div class="pcard" data-idx="26" style="--pc: #7a9ab8;">
+      <style>.pcard[data-idx="26"]::before{background:#7a9ab8}</style>
+      <div class="c-period" style="color:#7a9ab8">意大利 1806–1824</div>
+      <div class="c-title">Portrait of Jean-Pierre Cortot</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:61.5%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:1.1%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:3.1%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:35.3%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.6%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.342</span></div></div><div class="pcard" data-idx="27" style="--pc: #7a9ab8;">
+      <style>.pcard[data-idx="27"]::before{background:#7a9ab8}</style>
+      <div class="c-period" style="color:#7a9ab8">意大利 1806–1824</div>
+      <div class="c-title">Portrait of Abbot de Bonald</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:44.9%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.1%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:7.4%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:10.8%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:3.5%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.107</span></div></div><div class="pcard" data-idx="28" style="--pc: #7a9ab8;">
+      <style>.pcard[data-idx="28"]::before{background:#7a9ab8}</style>
+      <div class="c-period" style="color:#7a9ab8">意大利 1806–1824</div>
+      <div class="c-title">Portrait of Madame de Senonnes</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:89.1%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.7%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:15.1%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:1.1%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:2.1%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.144</span></div></div><div class="pcard" data-idx="29" style="--pc: #7a9ab8;">
+      <style>.pcard[data-idx="29"]::before{background:#7a9ab8}</style>
+      <div class="c-period" style="color:#7a9ab8">意大利 1806–1824</div>
+      <div class="c-title">Portrait of Lorenzo Bartolini</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:15.9%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.1%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:79.5%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:2.0%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.0%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.794</span></div></div><div class="pcard" data-idx="30" style="--pc: #7a9ab8;">
+      <style>.pcard[data-idx="30"]::before{background:#7a9ab8}</style>
+      <div class="c-period" style="color:#7a9ab8">意大利 1806–1824</div>
+      <div class="c-title">Portrait of Raphael</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:56.1%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.0%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.0%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.0%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:87.8%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.027</span></div></div><div class="pcard" data-idx="31" style="--pc: #7a9ab8;">
+      <style>.pcard[data-idx="31"]::before{background:#7a9ab8}</style>
+      <div class="c-period" style="color:#7a9ab8">意大利 1806–1824</div>
+      <div class="c-title">Portrait of Mademoiselle Jeanne Gonin</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:43.2%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.1%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:17.6%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:16.5%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:1.1%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.175</span></div></div><div class="pcard" data-idx="32" style="--pc: #7a9ab8;">
+      <style>.pcard[data-idx="32"]::before{background:#7a9ab8}</style>
+      <div class="c-period" style="color:#7a9ab8">意大利 1806–1824</div>
+      <div class="c-title">The Condottiere</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:48.8%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.3%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:2.4%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.9%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:1.0%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.021</span></div></div><div class="pcard" data-idx="33" style="--pc: #7a9ab8;">
+      <style>.pcard[data-idx="33"]::before{background:#7a9ab8}</style>
+      <div class="c-period" style="color:#7a9ab8">意大利 1806–1824</div>
+      <div class="c-title">Portrait of Jacques-Louis Leblanc</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:97.7%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:1.8%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.7%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:2.0%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.8%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.002</span></div></div><div class="pcard" data-idx="34" style="--pc: #7a9ab8;">
+      <style>.pcard[data-idx="34"]::before{background:#7a9ab8}</style>
+      <div class="c-period" style="color:#7a9ab8">意大利 1806–1824</div>
+      <div class="c-title">Portrait of Madame Jacques-Louis Leblanc</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:80.2%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:4.0%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.0%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:37.3%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:7.8%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.333</span></div></div><div class="pcard" data-idx="35" style="--pc: #8ab87a;">
+      <style>.pcard[data-idx="35"]::before{background:#8ab87a}</style>
+      <div class="c-period" style="color:#8ab87a">巴黎 1824–1834</div>
+      <div class="c-title">Portrait of Amédée-David, the Comte de Pastoret</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:15.1%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.8%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.7%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:71.4%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.9%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.707</span></div></div><div class="pcard" data-idx="36" style="--pc: #8ab87a;">
+      <style>.pcard[data-idx="36"]::before{background:#8ab87a}</style>
+      <div class="c-period" style="color:#8ab87a">巴黎 1824–1834</div>
+      <div class="c-title">Portrait of Madame Marcotte de Sainte-Marie</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:45.0%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.3%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:10.1%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:3.1%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:3.3%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.098</span></div></div><div class="pcard" data-idx="37" style="--pc: #8ab87a;">
+      <style>.pcard[data-idx="37"]::before{background:#8ab87a}</style>
+      <div class="c-period" style="color:#8ab87a">巴黎 1824–1834</div>
+      <div class="c-title">Portrait of Monsieur Bertin</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:59.1%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:3.4%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:28.6%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:3.6%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.7%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.252</span></div></div><div class="pcard" data-idx="38" style="--pc: #b87a7a;">
+      <style>.pcard[data-idx="38"]::before{background:#b87a7a}</style>
+      <div class="c-period" style="color:#b87a7a">罗马 1834–1841</div>
+      <div class="c-title">Portrait of Louis-Mathieu Molé</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:60.4%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:12.7%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:4.3%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:32.2%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:1.8%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.195</span></div></div><div class="pcard" data-idx="39" style="--pc: #b87a7a;">
+      <style>.pcard[data-idx="39"]::before{background:#b87a7a}</style>
+      <div class="c-period" style="color:#b87a7a">罗马 1834–1841</div>
+      <div class="c-title">Portrait of Luigi Cherubini</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:66.0%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.6%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:13.9%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:14.1%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.8%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.136</span></div></div><div class="pcard" data-idx="40" style="--pc: #9a7ab8;">
+      <style>.pcard[data-idx="40"]::before{background:#9a7ab8}</style>
+      <div class="c-period" style="color:#9a7ab8">巴黎 1841–1867</div>
+      <div class="c-title">The Source</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:55.5%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.6%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.0%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:78.5%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:1.3%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.779</span></div></div><div class="pcard" data-idx="41" style="--pc: #9a7ab8;">
+      <style>.pcard[data-idx="41"]::before{background:#9a7ab8}</style>
+      <div class="c-period" style="color:#9a7ab8">巴黎 1841–1867</div>
+      <div class="c-title">Portrait of Luigi Cherubini and the Muse</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:47.3%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.0%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:12.5%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:59.5%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.4%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.595</span></div></div><div class="pcard" data-idx="42" style="--pc: #9a7ab8;">
+      <style>.pcard[data-idx="42"]::before{background:#9a7ab8}</style>
+      <div class="c-period" style="color:#9a7ab8">巴黎 1841–1867</div>
+      <div class="c-title">Portrait of Ferdinand-Philippe d'Orleans</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:94.3%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:2.0%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:9.2%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:1.6%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:1.3%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.072</span></div></div><div class="pcard" data-idx="43" style="--pc: #9a7ab8;">
+      <style>.pcard[data-idx="43"]::before{background:#9a7ab8}</style>
+      <div class="c-period" style="color:#9a7ab8">巴黎 1841–1867</div>
+      <div class="c-title">Portrait of the Duke of Orléans</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:98.5%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:3.1%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:1.9%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:1.3%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:2.1%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">0.012</span></div></div><div class="pcard" data-idx="44" style="--pc: #9a7ab8;">
+      <style>.pcard[data-idx="44"]::before{background:#9a7ab8}</style>
+      <div class="c-period" style="color:#9a7ab8">巴黎 1841–1867</div>
+      <div class="c-title">Portrait of Ferdinand-Philippe d'Orleans (II)</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:89.1%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.1%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:5.3%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:4.6%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:2.1%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.053</span></div></div><div class="pcard" data-idx="45" style="--pc: #9a7ab8;">
+      <style>.pcard[data-idx="45"]::before{background:#9a7ab8}</style>
+      <div class="c-period" style="color:#9a7ab8">巴黎 1841–1867</div>
+      <div class="c-title">Portrait of Edmond Cavé</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:45.8%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:3.5%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.2%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:10.2%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:9.3%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.067</span></div></div><div class="pcard" data-idx="46" style="--pc: #9a7ab8;">
+      <style>.pcard[data-idx="46"]::before{background:#9a7ab8}</style>
+      <div class="c-period" style="color:#9a7ab8">巴黎 1841–1867</div>
+      <div class="c-title">Portrait of the Duke of Orléans</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:98.6%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.0%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:2.9%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:2.6%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:1.3%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.029</span></div></div><div class="pcard" data-idx="47" style="--pc: #9a7ab8;">
+      <style>.pcard[data-idx="47"]::before{background:#9a7ab8}</style>
+      <div class="c-period" style="color:#9a7ab8">巴黎 1841–1867</div>
+      <div class="c-title">Portrait of Comtesse d'Haussonville</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:22.1%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:36.3%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.3%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:55.9%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:2.7%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.196</span></div></div><div class="pcard" data-idx="48" style="--pc: #9a7ab8;">
+      <style>.pcard[data-idx="48"]::before{background:#9a7ab8}</style>
+      <div class="c-period" style="color:#9a7ab8">巴黎 1841–1867</div>
+      <div class="c-title">Portrait of Augustine-Modeste-Hortense Reiset</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:44.4%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:2.5%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:11.2%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:6.1%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:3.0%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.086</span></div></div><div class="pcard" data-idx="49" style="--pc: #9a7ab8;">
+      <style>.pcard[data-idx="49"]::before{background:#9a7ab8}</style>
+      <div class="c-period" style="color:#9a7ab8">巴黎 1841–1867</div>
+      <div class="c-title">Portrait of Baronne de Rothschild</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:57.8%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:33.9%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:2.7%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:6.2%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:1.2%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">0.277</span></div></div><div class="pcard" data-idx="50" style="--pc: #9a7ab8;">
+      <style>.pcard[data-idx="50"]::before{background:#9a7ab8}</style>
+      <div class="c-period" style="color:#9a7ab8">巴黎 1841–1867</div>
+      <div class="c-title">The Princesse de Broglie</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:83.1%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:1.2%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:4.3%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:7.0%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:5.5%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.059</span></div></div><div class="pcard" data-idx="51" style="--pc: #9a7ab8;">
+      <style>.pcard[data-idx="51"]::before{background:#9a7ab8}</style>
+      <div class="c-period" style="color:#9a7ab8">巴黎 1841–1867</div>
+      <div class="c-title">Portrait of Madame Moitessier</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:87.1%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.6%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.1%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:11.1%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:4.7%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.105</span></div></div><div class="pcard" data-idx="52" style="--pc: #9a7ab8;">
+      <style>.pcard[data-idx="52"]::before{background:#9a7ab8}</style>
+      <div class="c-period" style="color:#9a7ab8">巴黎 1841–1867</div>
+      <div class="c-title">Self-Portrait at Seventy-Eight</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:34.3%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.3%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:34.7%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:23.4%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.3%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.344</span></div></div><div class="pcard" data-idx="53" style="--pc: #9a7ab8;">
+      <style>.pcard[data-idx="53"]::before{background:#9a7ab8}</style>
+      <div class="c-period" style="color:#9a7ab8">巴黎 1841–1867</div>
+      <div class="c-title">Self-Portrait</div>
+      
+        <div class="ebar">
+          <span class="ebar-name">中性</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:25.7%;background:#c9a96e"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">快乐</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.1%;background:#e8c042"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">悲伤</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:7.0%;background:#4a7a9a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">愤怒</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:61.8%;background:#b84a3a"></div></div>
+        </div>
+        <div class="ebar">
+          <span class="ebar-name">惊讶</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:0.3%;background:#9a6ab8"></div></div>
+        </div>
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">-0.617</span></div></div></div>
+</div>
+
+<footer>
+  <span>安格尔 · Jean-Auguste-Dominique Ingres · 1800–1867</span>
+  <span>FaceReader Image Analysis · EastAsian Face Model · 完全离线版本</span>
+</footer>
+
+<script>
+// ════════════════════════════════
+//  DATA
+// ════════════════════════════════
+const DATA = [{"Image":"(1806)_Portrait of Talma","Year":"1806","Period":"Paris_1800-1806","Gender":"Female","Age":"25 - 35","Neutral":0.606191,"Happy":0.017604,"Sad":0.077287,"Angry":0.096476,"Surprised":0.03082,"Scared":0.080882,"Disgusted":0.007147,"Contempt":0.000505,"Valence":-0.078872,"Arousal":0.2475,"Quality":0.906735},{"Image":"(1806)Portrait of Couderc-Gentillon","Year":"1806","Period":"Paris_1800-1806","Gender":"Female","Age":"25 - 35","Neutral":0.896742,"Happy":0.003794,"Sad":0.016479,"Angry":0.041258,"Surprised":0.160933,"Scared":0.0,"Disgusted":0.002027,"Contempt":0.005931,"Valence":-0.037464,"Arousal":0.12353,"Quality":0.881865},{"Image":"1800_Pierre-Francois Bernier","Year":"1800","Period":"Paris_1800-1806","Gender":"Female","Age":"25 - 35","Neutral":0.420428,"Happy":0.000418,"Sad":0.201608,"Angry":0.035244,"Surprised":0.094386,"Scared":4.4e-5,"Disgusted":0.00017,"Contempt":0.013376,"Valence":-0.20119,"Arousal":0.2475,"Quality":0.85703},{"Image":"1804_comtessedelarue","Year":"1804","Period":"Paris_1800-1806","Gender":"Female","Age":"20 - 30","Neutral":0.4706,"Happy":0.006412,"Sad":0.071924,"Angry":0.036781,"Surprised":0.011136,"Scared":7e-5,"Disgusted":0.008314,"Contempt":0.00774,"Valence":-0.065512,"Arousal":0.374619,"Quality":0.921871},{"Image":"1804_Portrait of Jean-Marie-Joseph Ingres, the Painters Father","Year":"1804","Period":"Paris_1800-1806","Gender":"Male","Age":"20 - 30","Neutral":0.503628,"Happy":0.00892,"Sad":0.027687,"Angry":0.718393,"Surprised":0.049997,"Scared":0.016626,"Disgusted":0.077858,"Contempt":0.000181,"Valence":-0.709473,"Arousal":0.2475,"Quality":0.835492},{"Image":"1804_Portrait of Jean-Pierre-François Gilibert","Year":"1804","Period":"Paris_1800-1806","Gender":"Male","Age":"25 - 35","Neutral":0.536397,"Happy":0.228893,"Sad":0.117564,"Angry":0.085764,"Surprised":0.057817,"Scared":0.246906,"Disgusted":0.042715,"Contempt":0.104774,"Valence":-0.018013,"Arousal":0.304396,"Quality":0.5},{"Image":"1804_Portrait of Yong Man with an Earring","Year":"1804","Period":"Paris_1800-1806","Gender":"Female","Age":"25 - 35","Neutral":0.747763,"Happy":0.000746,"Sad":0.146478,"Angry":0.088514,"Surprised":0.01954,"Scared":0.00128,"Disgusted":0.002696,"Contempt":0.005329,"Valence":-0.145732,"Arousal":0.621805,"Quality":0.919991},{"Image":"1804_Self-Portrait Aged 24","Year":"1804","Period":"Paris_1800-1806","Gender":"Male","Age":"20 - 30","Neutral":0.781952,"Happy":0.001248,"Sad":0.160002,"Angry":0.131283,"Surprised":0.007326,"Scared":0.069034,"Disgusted":0.001892,"Contempt":0.002513,"Valence":-0.158753,"Arousal":0.2475,"Quality":0.903865},{"Image":"1805_Portrait of Philibert Rivière","Year":"1805","Period":"Paris_1800-1806","Gender":"Male","Age":"40-50","Neutral":0.445969,"Happy":0.003208,"Sad":0.00246,"Angry":0.033906,"Surprised":0.108065,"Scared":9e-6,"Disgusted":0.009307,"Contempt":0.002343,"Valence":-0.030699,"Arousal":0.827912,"Quality":0.801024},{"Image":"1805_The Engraver Desmarets","Year":"1805","Period":"Paris_1800-1806","Gender":"Male","Age":"20 - 30","Neutral":0.102114,"Happy":0.000381,"Sad":0.001937,"Angry":0.795867,"Surprised":0.032981,"Scared":0.0001,"Disgusted":0.028944,"Contempt":0.000251,"Valence":-0.795486,"Arousal":0.301465,"Quality":0.758114},{"Image":"1806_La Belle Zélie","Year":"1806","Period":"Paris_1800-1806","Gender":"Female","Age":"40-50","Neutral":0.41328,"Happy":0.002583,"Sad":0.050682,"Angry":0.174548,"Surprised":0.131817,"Scared":0.000378,"Disgusted":0.001767,"Contempt":0.051331,"Valence":-0.171964,"Arousal":0.36216,"Quality":0.843929},{"Image":"1806_Mademoiselle Caroline Rivière","Year":"1806","Period":"Paris_1800-1806","Gender":"Male","Age":"20 - 30","Neutral":0.200886,"Happy":0.001314,"Sad":2.6e-5,"Angry":0.005134,"Surprised":0.106802,"Scared":2.1e-5,"Disgusted":0.603111,"Contempt":0.001688,"Valence":-0.601797,"Arousal":0.707861,"Quality":0.886554},{"Image":"1806_Portrait of Baron Joseph-Pierre Vialetès","Year":"1806","Period":"Paris_1800-1806","Gender":"Male","Age":"20 - 30","Neutral":0.47419,"Happy":0.001374,"Sad":0.002609,"Angry":0.016045,"Surprised":0.037393,"Scared":0.000428,"Disgusted":0.053321,"Contempt":0.010177,"Valence":-0.051947,"Arousal":0.2475,"Quality":0.768816},{"Image":"(1811)_Portrait of Dr. De France","Year":"1811","Period":"Italy_1806-1824","Gender":"Male","Age":"35 - 45","Neutral":0.888077,"Happy":0.008364,"Sad":0.003383,"Angry":0.013812,"Surprised":0.066736,"Scared":0.001388,"Disgusted":0.223837,"Contempt":0.0025,"Valence":-0.215472,"Arousal":0.122446,"Quality":0.853922},{"Image":"(1816)_Madame Ingres, the Painter's Wife","Year":"1816","Period":"Italy_1806-1824","Gender":"Male","Age":"20 - 30","Neutral":0.79596,"Happy":0.038711,"Sad":0.066125,"Angry":0.060079,"Surprised":0.041683,"Scared":0.007033,"Disgusted":0.018377,"Contempt":0.047874,"Valence":-0.027414,"Arousal":0.2475,"Quality":0.938554},{"Image":"1807_Portrait of François Marius Granet","Year":"1807","Period":"Italy_1806-1824","Gender":"Male","Age":"45 - 55","Neutral":0.194779,"Happy":0.042197,"Sad":0.062431,"Angry":0.617817,"Surprised":0.003388,"Scared":0.000232,"Disgusted":0.000121,"Contempt":0.071467,"Valence":-0.575619,"Arousal":0.741062,"Quality":0.798633},{"Image":"1807_Portrait of Madame Duvaucey (Musée Bonnat)","Year":"1807","Period":"Italy_1806-1824","Gender":"Female","Age":"25 - 35","Neutral":0.825415,"Happy":0.06944,"Sad":0.066047,"Angry":0.067867,"Surprised":0.049272,"Scared":0.002599,"Disgusted":0.006174,"Contempt":0.051313,"Valence":0.001574,"Arousal":0.2475,"Quality":0.909548},{"Image":"1807_Portrait of Madame Duvaucey","Year":"1807","Period":"Italy_1806-1824","Gender":"Female","Age":"20 - 30","Neutral":0.961173,"Happy":0.075641,"Sad":0.003833,"Angry":0.043026,"Surprised":0.014038,"Scared":0.0,"Disgusted":0.009359,"Contempt":0.012275,"Valence":0.032615,"Arousal":0.2475,"Quality":0.923808},{"Image":"1810_Portrait of Charles Marcotte","Year":"1810","Period":"Italy_1806-1824","Gender":"Female","Age":"20 - 30","Neutral":0.236497,"Happy":0.033128,"Sad":0.058156,"Angry":0.043816,"Surprised":0.018363,"Scared":0.024857,"Disgusted":0.800479,"Contempt":0.00045,"Valence":-0.767351,"Arousal":0.2475,"Quality":0.912673},{"Image":"1810_Portrait of Joseph-Antoine Moltedo","Year":"1810","Period":"Italy_1806-1824","Gender":"Male","Age":"25 - 35","Neutral":0.761773,"Happy":0.013679,"Sad":0.056473,"Angry":0.078401,"Surprised":0.065713,"Scared":0.008325,"Disgusted":0.006173,"Contempt":0.006358,"Valence":-0.064722,"Arousal":0.7425,"Quality":0.902595},{"Image":"1811_Portrait of Charles-Joseph-Laurent Cordier","Year":"1811","Period":"Italy_1806-1824","Gender":"Male","Age":"25 - 35","Neutral":0.77264,"Happy":0.014661,"Sad":0.084683,"Angry":0.11942,"Surprised":0.032141,"Scared":0.010791,"Disgusted":0.009693,"Contempt":0.215188,"Valence":-0.10476,"Arousal":0.2475,"Quality":0.935998},{"Image":"1811_Portrait of Edmé Bochet","Year":"1811","Period":"Italy_1806-1824","Gender":"Male","Age":"25 - 35","Neutral":0.643668,"Happy":0.002081,"Sad":0.014844,"Angry":0.712653,"Surprised":0.012755,"Scared":0.014104,"Disgusted":0.001134,"Contempt":0.071766,"Valence":-0.710572,"Arousal":0.2475,"Quality":0.87323},{"Image":"1811_Portrait of Hippolyte-François Devillers","Year":"1811","Period":"Italy_1806-1824","Gender":"Male","Age":"35 - 45","Neutral":0.50258,"Happy":0.047097,"Sad":0.010394,"Angry":0.758741,"Surprised":0.029037,"Scared":0.001468,"Disgusted":0.003085,"Contempt":0.010719,"Valence":-0.711644,"Arousal":0.495,"Quality":0.941138},{"Image":"1811_Portrait of Madame Panckoucke","Year":"1811","Period":"Italy_1806-1824","Gender":"Female","Age":"20 - 30","Neutral":0.767582,"Happy":0.037388,"Sad":0.045021,"Angry":0.104537,"Surprised":0.024921,"Scared":0.005323,"Disgusted":0.005641,"Contempt":0.037343,"Valence":-0.06715,"Arousal":0.2475,"Quality":0.928664},{"Image":"1811_Portrait of Monsieur de Norvins","Year":"1811","Period":"Italy_1806-1824","Gender":"Male","Age":"25 - 35","Neutral":0.592982,"Happy":0.105381,"Sad":0.001885,"Angry":0.59551,"Surprised":0.020758,"Scared":0.025839,"Disgusted":0.028386,"Contempt":0.015454,"Valence":-0.490129,"Arousal":0.495,"Quality":0.706558},{"Image":"1811_Portrait of Paul Lemoyne","Year":"1811","Period":"Italy_1806-1824","Gender":"Male","Age":"25 - 35","Neutral":0.407383,"Happy":0.001134,"Sad":0.249244,"Angry":0.547252,"Surprised":0.004254,"Scared":2.4e-5,"Disgusted":7.9e-5,"Contempt":0.025682,"Valence":-0.546118,"Arousal":0.434361,"Quality":0.91153},{"Image":"1815_Portrait of Jean-Pierre Cortot","Year":"1815","Period":"Italy_1806-1824","Gender":"Male","Age":"20 - 30","Neutral":0.61537,"Happy":0.010599,"Sad":0.030731,"Angry":0.35274,"Surprised":0.006466,"Scared":0.009251,"Disgusted":8.3e-5,"Contempt":0.012317,"Valence":-0.342141,"Arousal":0.2475,"Quality":0.88635},{"Image":"1816_Portrait of Abbot de Bonald","Year":"1816","Period":"Italy_1806-1824","Gender":"Male","Age":"30 - 40","Neutral":0.448802,"Happy":0.001048,"Sad":0.073775,"Angry":0.107943,"Surprised":0.034623,"Scared":1e-6,"Disgusted":0.003359,"Contempt":0.213767,"Valence":-0.106895,"Arousal":0.542244,"Quality":0.873884},{"Image":"1816_Portrait of Madame de Senonnes","Year":"1816","Period":"Italy_1806-1824","Gender":"Female","Age":"20 - 30","Neutral":0.89065,"Happy":0.006692,"Sad":0.150867,"Angry":0.01143,"Surprised":0.02079,"Scared":0.003415,"Disgusted":0.002671,"Contempt":0.025137,"Valence":-0.144175,"Arousal":0.2475,"Quality":0.941795},{"Image":"1820_Portrait of Lorenzo Bartolini","Year":"1820","Period":"Italy_1806-1824","Gender":"Male","Age":"45 - 55","Neutral":0.158705,"Happy":0.000903,"Sad":0.795252,"Angry":0.020241,"Surprised":0.00013,"Scared":0.040734,"Disgusted":0.001009,"Contempt":0.055276,"Valence":-0.794349,"Arousal":0.99,"Quality":0.941788},{"Image":"1820-1824_Portrait of Raphael","Year":"1820","Period":"Italy_1806-1824","Gender":"Male","Age":"25 - 35","Neutral":0.560755,"Happy":1e-6,"Sad":0.0,"Angry":0.000203,"Surprised":0.87848,"Scared":0.026939,"Disgusted":0.000378,"Contempt":8.1e-5,"Valence":-0.026938,"Arousal":0.2475,"Quality":0.877513},{"Image":"1821_Portrait of Mademoiselle Jeanne Gonin","Year":"1821","Period":"Italy_1806-1824","Gender":"Female","Age":"15 - 25","Neutral":0.431796,"Happy":0.00102,"Sad":0.175958,"Angry":0.164829,"Surprised":0.011352,"Scared":6.6e-5,"Disgusted":0.000877,"Contempt":0.014548,"Valence":-0.174937,"Arousal":0.872013,"Quality":0.934098},{"Image":"1821_The Condottiere","Year":"1821","Period":"Italy_1806-1824","Gender":"Male","Age":"15 - 25","Neutral":0.488241,"Happy":0.002803,"Sad":0.02352,"Angry":0.0091,"Surprised":0.010256,"Scared":0.000163,"Disgusted":0.023501,"Contempt":0.113874,"Valence":-0.020717,"Arousal":0.786447,"Quality":0.804022},{"Image":"1823_Portrait of Jacques-Louis Leblanc","Year":"1823","Period":"Italy_1806-1824","Gender":"Male","Age":"30 - 40","Neutral":0.976912,"Happy":0.01759,"Sad":0.007492,"Angry":0.019631,"Surprised":0.007558,"Scared":0.001858,"Disgusted":0.0,"Contempt":0.086261,"Valence":-0.00204,"Arousal":0.2475,"Quality":0.948005},{"Image":"1823_Portrait of Madame Jacques-Louis Leblanc","Year":"1823","Period":"Italy_1806-1824","Gender":"Male","Age":"25 - 35","Neutral":0.801958,"Happy":0.0395,"Sad":0.000243,"Angry":0.372971,"Surprised":0.077897,"Scared":0.00398,"Disgusted":0.001876,"Contempt":0.006078,"Valence":-0.333471,"Arousal":0.2475,"Quality":0.919645},{"Image":"1823-1826_Portrait of Amédée-David, the Comte de Pastoret","Year":"1823","Period":"Paris_1824-1834","Gender":"Male","Age":"20 - 30","Neutral":0.151325,"Happy":0.007699,"Sad":0.006827,"Angry":0.7142,"Surprised":0.008925,"Scared":0.0,"Disgusted":0.001819,"Contempt":0.219845,"Valence":-0.706501,"Arousal":0.830172,"Quality":0.893575},{"Image":"1826_Portrait of Madame Marcotte de Sainte-Marie","Year":"1826","Period":"Paris_1824-1834","Gender":"Female","Age":"20 - 30","Neutral":0.449995,"Happy":0.002871,"Sad":0.101232,"Angry":0.031235,"Surprised":0.03339,"Scared":1e-6,"Disgusted":0.007527,"Contempt":0.023093,"Valence":-0.098361,"Arousal":0.2475,"Quality":0.824837},{"Image":"1832_Portrait of Monsieur Bertin","Year":"1832","Period":"Paris_1824-1834","Gender":"Male","Age":"35 - 45","Neutral":0.591167,"Happy":0.033565,"Sad":0.285605,"Angry":0.036452,"Surprised":0.007286,"Scared":0.009418,"Disgusted":0.003517,"Contempt":0.004452,"Valence":-0.25204,"Arousal":0.2475,"Quality":0.964607},{"Image":"1834_Portrait of Louis-Mathieu Molé","Year":"1834","Period":"Rome_1834-1841","Gender":"Male","Age":"35 - 45","Neutral":0.604331,"Happy":0.127098,"Sad":0.043297,"Angry":0.321666,"Surprised":0.018333,"Scared":0.004202,"Disgusted":0.001998,"Contempt":0.053862,"Valence":-0.194569,"Arousal":0.2475,"Quality":0.958539},{"Image":"1841_Portrait of Luigi Cherubini","Year":"1841","Period":"Rome_1834-1841","Gender":"Male","Age":"50 - 60","Neutral":0.65988,"Happy":0.005616,"Sad":0.139291,"Angry":0.141381,"Surprised":0.008403,"Scared":0.085043,"Disgusted":0.02947,"Contempt":0.02177,"Valence":-0.135765,"Arousal":0.621441,"Quality":0.844817},{"Image":"1820-1856_The Source","Year":"1820","Period":"Paris_1841-1867","Gender":"Female","Age":"25 - 35","Neutral":0.555306,"Happy":0.005649,"Sad":0.00044,"Angry":0.784629,"Surprised":0.012926,"Scared":0.000924,"Disgusted":0.00522,"Contempt":0.112497,"Valence":-0.77898,"Arousal":0.2475,"Quality":0.925757},{"Image":"1834-1842_Portrait of Luigi Cherubini and the Muse","Year":"1834","Period":"Paris_1841-1867","Gender":"Male","Age":"55 - 65","Neutral":0.473423,"Happy":0.0,"Sad":0.124758,"Angry":0.595158,"Surprised":0.004073,"Scared":0.086291,"Disgusted":0.001879,"Contempt":0.004841,"Valence":-0.595158,"Arousal":0.374716,"Quality":0.955359},{"Image":"1842_Portrait of Ferdinand-Philippe d'Orleans","Year":"1842","Period":"Paris_1841-1867","Gender":"Male","Age":"25 - 35","Neutral":0.943311,"Happy":0.020169,"Sad":0.092201,"Angry":0.015914,"Surprised":0.01319,"Scared":0.003808,"Disgusted":0.008189,"Contempt":0.027291,"Valence":-0.072032,"Arousal":0.122552,"Quality":0.931905},{"Image":"1842_Portrait of the Duke of Orléans","Year":"1842","Period":"Paris_1841-1867","Gender":"Male","Age":"25 - 35","Neutral":0.984734,"Happy":0.030523,"Sad":0.018559,"Angry":0.012793,"Surprised":0.02089,"Scared":0.015087,"Disgusted":0.016976,"Contempt":0.108882,"Valence":0.011963,"Arousal":0.495,"Quality":0.921089},{"Image":"1843_Portrait of Ferdinand-Philippe d'Orleans (II)","Year":"1843","Period":"Paris_1841-1867","Gender":"Male","Age":"25 - 35","Neutral":0.890515,"Happy":0.000837,"Sad":0.053449,"Angry":0.046398,"Surprised":0.021458,"Scared":0.044782,"Disgusted":0.005686,"Contempt":0.032253,"Valence":-0.052612,"Arousal":0.495,"Quality":0.93236},{"Image":"1844_Portrait of Edmond Cavé","Year":"1844","Period":"Paris_1841-1867","Gender":"Female","Age":"25 - 35","Neutral":0.457539,"Happy":0.034894,"Sad":0.002343,"Angry":0.102057,"Surprised":0.0933,"Scared":0.001122,"Disgusted":0.000495,"Contempt":0.004448,"Valence":-0.067162,"Arousal":0.304165,"Quality":0.762919},{"Image":"1844_Portrait of the Duke of Orléans","Year":"1844","Period":"Paris_1841-1867","Gender":"Male","Age":"25 - 35","Neutral":0.985532,"Happy":0.00028,"Sad":0.028926,"Angry":0.025616,"Surprised":0.012708,"Scared":0.024184,"Disgusted":0.007848,"Contempt":0.016752,"Valence":-0.028646,"Arousal":0.355844,"Quality":0.917747},{"Image":"1845_Portrait of Comtesse d'Haussonville","Year":"1845","Period":"Paris_1841-1867","Gender":"Female","Age":"40-50","Neutral":0.220882,"Happy":0.362912,"Sad":0.002773,"Angry":0.558526,"Surprised":0.027163,"Scared":4e-6,"Disgusted":0.000204,"Contempt":0.004983,"Valence":-0.195614,"Arousal":0.577574,"Quality":0.742243},{"Image":"1846_Portrait of Augustine-Modeste-Hortense Reiset","Year":"1846","Period":"Paris_1841-1867","Gender":"Female","Age":"40-50","Neutral":0.444212,"Happy":0.025459,"Sad":0.111605,"Angry":0.061065,"Surprised":0.029868,"Scared":2.4e-5,"Disgusted":0.005008,"Contempt":0.175236,"Valence":-0.086146,"Arousal":0.303105,"Quality":0.797478},{"Image":"1848_Portrait of Baronne de Rothschild","Year":"1848","Period":"Paris_1841-1867","Gender":"Female","Age":"25 - 35","Neutral":0.577536,"Happy":0.338939,"Sad":0.02741,"Angry":0.062149,"Surprised":0.011594,"Scared":0.001255,"Disgusted":0.002064,"Contempt":0.062451,"Valence":0.276791,"Arousal":0.37515,"Quality":0.923376},{"Image":"1853_The Princesse de Broglie","Year":"1853","Period":"Paris_1841-1867","Gender":"Female","Age":"20 - 30","Neutral":0.830842,"Happy":0.01166,"Sad":0.043146,"Angry":0.070265,"Surprised":0.055391,"Scared":0.00525,"Disgusted":0.003807,"Contempt":0.026979,"Valence":-0.058605,"Arousal":0.2475,"Quality":0.924468},{"Image":"1856_Portrait of Madame Moitessier","Year":"1856","Period":"Paris_1841-1867","Gender":"Female","Age":"25 - 35","Neutral":0.871286,"Happy":0.00593,"Sad":0.001451,"Angry":0.111042,"Surprised":0.047375,"Scared":0.089148,"Disgusted":0.002461,"Contempt":0.071787,"Valence":-0.105111,"Arousal":0.2475,"Quality":0.93191},{"Image":"1858_Self-Portrait at Seventy-Eight","Year":"1858","Period":"Paris_1841-1867","Gender":"Male","Age":"40 - 50","Neutral":0.342624,"Happy":0.003005,"Sad":0.347161,"Angry":0.23411,"Surprised":0.002536,"Scared":0.05392,"Disgusted":0.002881,"Contempt":0.0006,"Valence":-0.344156,"Arousal":0.99,"Quality":0.934624},{"Image":"1864_Self-Portrait","Year":"1864","Period":"Paris_1841-1867","Gender":"Male","Age":"35 - 45","Neutral":0.256549,"Happy":0.001134,"Sad":0.070327,"Angry":0.617964,"Surprised":0.00303,"Scared":0.052309,"Disgusted":0.00456,"Contempt":0.000356,"Valence":-0.61683,"Arousal":0.868502,"Quality":0.960926}];
+
+// ════════════════════════════════
+//  CONSTANTS
+// ════════════════════════════════
+const EMOTIONS  = ['Neutral','Happy','Sad','Angry','Surprised','Scared','Disgusted','Contempt'];
+const EMO_ZH    = {Neutral:'中性',Happy:'快乐',Sad:'悲伤',Angry:'愤怒',Surprised:'惊讶',Scared:'恐惧',Disgusted:'厌恶',Contempt:'蔑视'};
+const EMO_COL   = {Neutral:'#c9a96e',Happy:'#e8c042',Sad:'#4a7a9a',Angry:'#b84a3a',Surprised:'#9a6ab8',Scared:'#4a8a7a',Disgusted:'#7a8a4a',Contempt:'#8a6a4a'};
+const PERIODS   = ['Paris_1800-1806','Italy_1806-1824','Paris_1824-1834','Rome_1834-1841','Paris_1841-1867'];
+const PERIOD_ZH = {'Paris_1800-1806':'巴黎 1800–1806','Italy_1806-1824':'意大利 1806–1824','Paris_1824-1834':'巴黎 1824–1834','Rome_1834-1841':'罗马 1834–1841','Paris_1841-1867':'巴黎 1841–1867'};
+const PERIOD_COL= {'Paris_1800-1806':'#c9a96e','Italy_1806-1824':'#7a9ab8','Paris_1824-1834':'#8ab87a','Rome_1834-1841':'#b87a7a','Paris_1841-1867':'#9a7ab8'};
+
+let currentPeriod = 'all';
+
+// ════════════════════════════════
+//  HELPERS
+// ════════════════════════════════
+function filtered(){ return currentPeriod==='all' ? DATA : DATA.filter(d=>d.Period===currentPeriod); }
+function hex2rgb(h){ const r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16); return [r,g,b]; }
+function cleanTitle(s){ return s.replace(/^\d{4}[-\d]*_/,'').replace(/^\(\d+\)_?/,''); }
+
+// ════════════════════════════════
+//  CANVAS DRAWING UTILITIES
+// ════════════════════════════════
+const DPR = window.devicePixelRatio||1;
+function initCanvas(id, w, h){
+  const c = document.getElementById(id);
+  c.width  = w*DPR; c.height = h*DPR;
+  c.style.width = w+'px'; c.style.height = h+'px';
+  const ctx = c.getContext('2d');
+  ctx.scale(DPR,DPR);
+  return {c,ctx,w,h};
+}
+function parseColor(hex, alpha=1){
+  const [r,g,b] = hex2rgb(hex);
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
+// ════════════════════════════════
+//  STATS
+// ════════════════════════════════
+function updateStats(data){
+  const n=data.length;
+  document.getElementById('sn').textContent=(data.reduce((s,d)=>s+d.Neutral,0)/n*100).toFixed(0)+'%';
+  document.getElementById('sv').textContent=(data.reduce((s,d)=>s+d.Valence,0)/n).toFixed(3);
+  document.getElementById('sq').textContent=(data.reduce((s,d)=>s+d.Quality,0)/n*100).toFixed(0)+'%';
+  const tots={};
+  EMOTIONS.slice(1).forEach(e=>tots[e]=data.reduce((s,d)=>s+d[e],0)/n);
+  document.getElementById('sd').textContent=EMO_ZH[Object.entries(tots).sort((a,b)=>b[1]-a[1])[0][0]];
+}
+
+// ════════════════════════════════
+//  STACKED BAR CHART
+// ════════════════════════════════
+let barHover=-1, barData=[];
+function drawBar(){
+  const data = filtered();
+  barData = data;
+  const pw=document.querySelector('.panel').clientWidth-72;
+  const barH = Math.max(260, data.length*10);
+  const {c,ctx,w,h} = initCanvas('barCanvas', pw, barH);
+  const PAD={l:8,r:8,t:20,b:90};
+  const bw = (w-PAD.l-PAD.r)/data.length;
+  ctx.clearRect(0,0,w,h);
+
+  // Y axis grid lines
+  [0,0.25,0.5,0.75,1].forEach(v=>{
+    const y = PAD.t + (h-PAD.t-PAD.b)*(1-v);
+    ctx.strokeStyle='#1e1610'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(PAD.l,y); ctx.lineTo(w-PAD.r,y); ctx.stroke();
+    ctx.fillStyle='#5a4a32'; ctx.font=`${9*DPR/DPR}px sans-serif`;
+    ctx.textAlign='right'; ctx.fillText((v*100).toFixed(0)+'%', PAD.l-2, y+4);
+  });
+
+  data.forEach((d,i)=>{
+    let yOff=0;
+    const x = PAD.l + i*bw + bw*0.1;
+    const bwidth = bw*0.8;
+    const barArea = h-PAD.t-PAD.b;
+    const isHover = barHover===i;
+    if(isHover){ ctx.save(); ctx.globalAlpha=1; } else { ctx.globalAlpha=0.85; }
+    EMOTIONS.slice(1).forEach(e=>{
+      const val=d[e];
+      const bh=barArea*val;
+      const y=PAD.t+barArea*(1-yOff)-bh;
+      ctx.fillStyle=parseColor(EMO_COL[e], 0.85);
+      ctx.fillRect(x, y, bwidth, bh);
+      yOff+=val;
+    });
+    if(isHover) ctx.restore();
+    ctx.globalAlpha=1;
+
+    // X label (rotated)
+    ctx.save();
+    ctx.translate(x+bwidth/2, h-PAD.b+8);
+    ctx.rotate(-Math.PI/3);
+    ctx.fillStyle='#5a4a32'; ctx.font=`9px sans-serif`;
+    ctx.textAlign='right';
+    ctx.fillText(cleanTitle(d.Image).substring(0,22), 0, 0);
+    ctx.restore();
+  });
+  c._data=data; c._pad=PAD; c._bw=bw;
+}
+
+// ════════════════════════════════
+//  SCATTER CHART
+// ════════════════════════════════
+let scatterData=[];
+function drawScatter(){
+  const data = filtered();
+  scatterData=data;
+  const pw=document.querySelector('#scatterCanvas').parentElement.clientWidth-72;
+  const {c,ctx,w,h} = initCanvas('scatterCanvas',pw,300);
+  const PAD={l:44,r:20,t:20,b:40};
+  ctx.clearRect(0,0,w,h);
+  const plotW=w-PAD.l-PAD.r, plotH=h-PAD.t-PAD.b;
+  const xMin=-1, xMax=0.5, yMin=0, yMax=1.1;
+  const toX=v=>PAD.l+(v-xMin)/(xMax-xMin)*plotW;
+  const toY=v=>PAD.t+(1-(v-yMin)/(yMax-yMin))*plotH;
+
+  // Grid
+  [-1,-0.8,-0.6,-0.4,-0.2,0,0.2,0.4].forEach(v=>{
+    const x=toX(v);
+    ctx.strokeStyle='#1e1610'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(x,PAD.t); ctx.lineTo(x,PAD.t+plotH); ctx.stroke();
+    ctx.fillStyle='#5a4a32'; ctx.font='9px sans-serif'; ctx.textAlign='center';
+    ctx.fillText(v.toFixed(1),x,PAD.t+plotH+14);
+  });
+  [0,0.25,0.5,0.75,1].forEach(v=>{
+    const y=toY(v);
+    ctx.strokeStyle='#1e1610'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(PAD.l,y); ctx.lineTo(PAD.l+plotW,y); ctx.stroke();
+    ctx.fillStyle='#5a4a32'; ctx.font='9px sans-serif'; ctx.textAlign='right';
+    ctx.fillText(v.toFixed(2),PAD.l-4,y+3);
+  });
+
+  // Zero line
+  ctx.strokeStyle='#3a2820'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(toX(0),PAD.t); ctx.lineTo(toX(0),PAD.t+plotH); ctx.stroke();
+
+  // Axis labels
+  ctx.fillStyle='#5a4a32'; ctx.font='9px sans-serif'; ctx.textAlign='center';
+  ctx.fillText('Valence 效价', PAD.l+plotW/2, h-2);
+  ctx.save(); ctx.translate(10, PAD.t+plotH/2); ctx.rotate(-Math.PI/2);
+  ctx.fillText('Arousal 唤醒度', 0, 0); ctx.restore();
+
+  // Points
+  data.forEach((d,i)=>{
+    const x=toX(d.Valence), y=toY(d.Arousal);
+    const col=PERIOD_COL[d.Period];
+    ctx.beginPath(); ctx.arc(x,y,6,0,Math.PI*2);
+    ctx.fillStyle=parseColor(col,0.8);
+    ctx.fill();
+    ctx.strokeStyle=parseColor(col,1); ctx.lineWidth=1.5;
+    ctx.stroke();
+  });
+
+  // Legend
+  const usedPeriods=[...new Set(data.map(d=>d.Period))];
+  let lx=PAD.l, ly=PAD.t+plotH+26;
+  usedPeriods.forEach(p=>{
+    ctx.fillStyle=PERIOD_COL[p];
+    ctx.beginPath(); ctx.arc(lx+5,ly-4,5,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#7a6a50'; ctx.font='9px sans-serif'; ctx.textAlign='left';
+    const label=PERIOD_ZH[p];
+    ctx.fillText(label, lx+13, ly);
+    lx += ctx.measureText(label).width + 28;
+    if(lx > w-60){ lx=PAD.l; ly+=14; }
+  });
+
+  c._toX=toX; c._toY=toY; c._data=data;
+}
+
+// ════════════════════════════════
+//  LINE CHART
+// ════════════════════════════════
+function drawLine(){
+  const pw=document.querySelector('#lineCanvas').parentElement.clientWidth-72;
+  const {c,ctx,w,h} = initCanvas('lineCanvas',pw,200);
+  const PAD={l:44,r:60,t:16,b:36};
+  ctx.clearRect(0,0,w,h);
+  const plotW=w-PAD.l-PAD.r, plotH=h-PAD.t-PAD.b;
+
+  const years=[...new Set(DATA.map(d=>d.Year))].filter(y=>y!='N/A').sort();
+  function avg(arr,fn){ return arr.length?arr.reduce((s,d)=>s+fn(d),0)/arr.length:null; }
+  const yMin=-1, yMax=1;
+  const toX=i=>PAD.l+i/(years.length-1)*plotW;
+  const toY=v=>PAD.t+(1-(v-yMin)/(yMax-yMin))*plotH;
+
+  // Grid
+  [-0.8,-0.6,-0.4,-0.2,0,0.2,0.4,0.6,0.8].forEach(v=>{
+    const y=toY(v);
+    ctx.strokeStyle='#1e1610'; ctx.lineWidth=1;
+    ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(PAD.l,y); ctx.lineTo(PAD.l+plotW,y); ctx.stroke();
+    ctx.fillStyle='#5a4a32'; ctx.font='9px sans-serif'; ctx.textAlign='right';
+    ctx.fillText((v*100).toFixed(0)+'%',PAD.l-4,y+3);
+  });
+
+  // Zero line
+  ctx.strokeStyle='#3a2820'; ctx.lineWidth=1.5; ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(PAD.l,toY(0)); ctx.lineTo(PAD.l+plotW,toY(0)); ctx.stroke();
+
+  function drawLine2(fn, col, dash=[]){
+    ctx.strokeStyle=col; ctx.lineWidth=1.8; ctx.setLineDash(dash);
+    let started=false;
+    ctx.beginPath();
+    years.forEach((y,i)=>{
+      const rows=DATA.filter(d=>d.Year===y);
+      const v=avg(rows,fn);
+      if(v===null) return;
+      const x=toX(i), py=toY(v);
+      if(!started){ ctx.moveTo(x,py); started=true; } else { ctx.lineTo(x,py); }
+    });
+    ctx.stroke();
+    ctx.setLineDash([]);
+    // dots
+    years.forEach((y,i)=>{
+      const rows=DATA.filter(d=>d.Year===y);
+      const v=avg(rows,fn);
+      if(v===null) return;
+      ctx.fillStyle=col; ctx.beginPath();
+      ctx.arc(toX(i),toY(v),3,0,Math.PI*2); ctx.fill();
+    });
+  }
+
+  drawLine2(d=>d.Neutral, EMO_COL.Neutral);
+  drawLine2(d=>d.Angry,   EMO_COL.Angry);
+  drawLine2(d=>d.Sad,     EMO_COL.Sad);
+  drawLine2(d=>d.Happy,   EMO_COL.Happy);
+  drawLine2(d=>d.Valence, '#5a8ab8',[5,4]);
+
+  // X axis labels
+  years.forEach((y,i)=>{
+    ctx.fillStyle='#5a4a32'; ctx.font='9px sans-serif'; ctx.textAlign='center';
+    if(i%2===0) ctx.fillText(y, toX(i), h-PAD.b+14);
+    ctx.strokeStyle='#2a2018'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(toX(i),PAD.t); ctx.lineTo(toX(i),PAD.t+plotH); ctx.stroke();
+  });
+
+  // Legend (right side)
+  const items=[
+    {l:'中性',c:EMO_COL.Neutral},{l:'愤怒',c:EMO_COL.Angry},
+    {l:'悲伤',c:EMO_COL.Sad},{l:'快乐',c:EMO_COL.Happy},
+    {l:'效价',c:'#5a8ab8'},
+  ];
+  items.forEach((it,i)=>{
+    const lx=w-PAD.r+8, ly=PAD.t+18+i*18;
+    ctx.fillStyle=it.c; ctx.beginPath(); ctx.arc(lx+5,ly-4,4,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#7a6a50'; ctx.font='9px sans-serif'; ctx.textAlign='left';
+    ctx.fillText(it.l, lx+13, ly);
+  });
+}
+
+// ════════════════════════════════
+//  TOOLTIP
+// ════════════════════════════════
+const tip = document.getElementById('tooltip');
+function showTip(e, html){
+  tip.innerHTML=html; tip.style.display='block';
+  tip.style.left=(e.clientX+16)+'px';
+  tip.style.top=(e.clientY-10)+'px';
+}
+function hideTip(){ tip.style.display='none'; }
+
+// Bar hover
+document.getElementById('barCanvas').addEventListener('mousemove',e=>{
+  const c=e.currentTarget;
+  const rect=c.getBoundingClientRect();
+  const mx=(e.clientX-rect.left), my=(e.clientY-rect.top);
+  const PAD=c._pad||{l:8,r:8,t:20,b:90};
+  const bw=c._bw||20;
+  const data=c._data||[];
+  const i=Math.floor((mx-PAD.l)/bw);
+  if(i>=0&&i<data.length){
+    const d=data[i];
+    const top3=EMOTIONS.slice(1).map(em=>[em,d[em]]).sort((a,b)=>b[1]-a[1]).slice(0,3);
+    showTip(e,`<b>${cleanTitle(d.Image)}</b><br>${d.Year} · ${PERIOD_ZH[d.Period]}<br><br>${top3.map(([em,v])=>`${EMO_ZH[em]}: ${(v*100).toFixed(1)}%`).join('<br>')}`);
+    if(barHover!==i){ barHover=i; drawBar(); }
+  } else { hideTip(); if(barHover!==-1){barHover=-1;drawBar();} }
+});
+document.getElementById('barCanvas').addEventListener('mouseleave',()=>{ hideTip(); barHover=-1; drawBar(); });
+document.getElementById('barCanvas').addEventListener('click',e=>{
+  const c=e.currentTarget;
+  const rect=c.getBoundingClientRect();
+  const mx=e.clientX-rect.left;
+  const PAD=c._pad||{l:8,r:8,t:20,b:90};
+  const bw=c._bw||20;
+  const data=c._data||[];
+  const i=Math.floor((mx-PAD.l)/bw);
+  if(i>=0&&i<data.length){
+    const globalIdx=DATA.indexOf(data[i]);
+    if(globalIdx>=0) selectCard(globalIdx);
+  }
+});
+
+// Scatter hover
+document.getElementById('scatterCanvas').addEventListener('mousemove',e=>{
+  const c=e.currentTarget;
+  if(!c._toX) return;
+  const rect=c.getBoundingClientRect();
+  const mx=e.clientX-rect.left, my=e.clientY-rect.top;
+  const data=c._data||[];
+  let closest=null, minD=Infinity;
+  data.forEach((d,i)=>{
+    const px=c._toX(d.Valence), py=c._toY(d.Arousal);
+    const dist=Math.hypot(mx-px,my-py);
+    if(dist<minD){ minD=dist; closest=i; }
+  });
+  if(minD<18 && closest!==null){
+    const d=data[closest];
+    showTip(e,`<b>${cleanTitle(d.Image)}</b><br>${d.Year} · ${PERIOD_ZH[d.Period]}<br>效价: ${d.Valence.toFixed(3)}<br>唤醒: ${d.Arousal.toFixed(3)}`);
+  } else hideTip();
+});
+document.getElementById('scatterCanvas').addEventListener('mouseleave',hideTip);
+document.getElementById('scatterCanvas').addEventListener('click',e=>{
+  const c=e.currentTarget;
+  if(!c._toX) return;
+  const rect=c.getBoundingClientRect();
+  const mx=e.clientX-rect.left, my=e.clientY-rect.top;
+  const data=c._data||[];
+  let closest=null, minD=Infinity;
+  data.forEach((d,i)=>{ const px=c._toX(d.Valence),py=c._toY(d.Arousal),dist=Math.hypot(mx-px,my-py); if(dist<minD){minD=dist;closest=i;} });
+  if(minD<18&&closest!==null){ selectCard(DATA.indexOf(data[closest])); }
+});
+
+// ════════════════════════════════
+//  DETAIL PANEL
+// ════════════════════════════════
+function showDetail(idx){
+  const d=DATA[idx];
+  const wrap=document.getElementById('detailWrap');
+  wrap.classList.add('visible');
+  document.getElementById('dTitle').textContent=cleanTitle(d.Image);
+  document.getElementById('dSub').textContent=`${PERIOD_ZH[d.Period]} · ${d.Year} · ${d.Gender==='Male'?'男':'女'} · ${d.Age} · 质量 ${(d.Quality*100).toFixed(1)}%`;
+  document.getElementById('dBars').innerHTML=EMOTIONS.map(e=>`
+    <div class="d-bar">
+      <div class="d-bar-head"><span class="dn">${EMO_ZH[e]}</span><span class="dv">${(d[e]*100).toFixed(1)}%</span></div>
+      <div class="d-track"><div class="d-fill" style="width:${(d[e]*100).toFixed(1)}%;background:${EMO_COL[e]}"></div></div>
+    </div>`).join('');
+  const vpos=((d.Valence+1)/2*100).toFixed(1);
+  document.getElementById('dMeta').innerHTML=`
+    <div class="m-block">
+      <div class="m-label">情感效价 Valence</div>
+      <div class="m-val">${d.Valence.toFixed(4)}</div>
+      <div class="v-meter"><div class="v-dot" style="left:${vpos}%"></div></div>
+      <div style="font-size:9px;color:var(--muted);display:flex;justify-content:space-between;margin-top:5px;letter-spacing:1.5px"><span>负面</span><span>正面</span></div>
+    </div>
+    <div class="m-block"><div class="m-label">唤醒度 Arousal</div><div class="m-val">${d.Arousal.toFixed(4)}</div></div>
+    <div class="m-block"><div class="m-label">创作时期</div><div class="m-val" style="font-size:14px;color:${PERIOD_COL[d.Period]}">${PERIOD_ZH[d.Period]}</div></div>
+    <div class="m-block"><div class="m-label">性别 · 年龄</div><div class="m-val">${d.Gender==='Male'?'男':'女'} · ${d.Age}</div></div>
+    <div class="m-block"><div class="m-label">分析质量</div><div class="m-val">${(d.Quality*100).toFixed(1)}%</div></div>`;
+  wrap.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// ════════════════════════════════
+//  CARDS
+// ════════════════════════════════
+function buildCards(){
+  const grid=document.getElementById('grid');
+  grid.innerHTML='';
+  DATA.forEach((d,idx)=>{
+    const inF = currentPeriod==='all'||d.Period===currentPeriod;
+    const card=document.createElement('div');
+    card.className='pcard'+(inF?'':' hidden');
+    card.dataset.idx=idx;
+    const pc=PERIOD_COL[d.Period];
+    card.style.setProperty('--pc',pc);
+    card.innerHTML=`
+      <style>.pcard[data-idx="${idx}"]::before{background:${pc}}</style>
+      <div class="c-period" style="color:${pc}">${PERIOD_ZH[d.Period]}</div>
+      <div class="c-title">${cleanTitle(d.Image)}</div>
+      ${EMOTIONS.slice(0,5).map(e=>`
+        <div class="ebar">
+          <span class="ebar-name">${EMO_ZH[e]}</span>
+          <div class="ebar-track"><div class="ebar-fill" style="width:${(d[e]*100).toFixed(1)}%;background:${EMO_COL[e]}"></div></div>
+        </div>`).join('')}
+      <div class="c-valence"><span>效价 Valence</span><span class="c-vnum">${d.Valence.toFixed(3)}</span></div>`;
+    card.addEventListener('click',()=>selectCard(idx));
+    grid.appendChild(card);
+  });
+}
+
+function selectCard(idx){
+  document.querySelectorAll('.pcard').forEach(c=>c.classList.remove('active'));
+  const card=document.querySelector(`.pcard[data-idx="${idx}"]`);
+  if(card) card.classList.add('active');
+  showDetail(idx);
+}
+
+// ════════════════════════════════
+//  FILTER
+// ════════════════════════════════
+document.getElementById('filterBar').addEventListener('click',e=>{
+  const btn=e.target.closest('.fbtn');
+  if(!btn) return;
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  currentPeriod=btn.dataset.period;
+  const fd=filtered();
+  updateStats(fd);
+  drawBar();
+  drawScatter();
+  document.querySelectorAll('.pcard').forEach(card=>{
+    const d=DATA[card.dataset.idx];
+    card.classList.toggle('hidden', currentPeriod!=='all'&&d.Period!==currentPeriod);
+  });
+  document.getElementById('detailWrap').classList.remove('visible');
+});
+
+// ════════════════════════════════
+//  RESIZE
+// ════════════════════════════════
+let resizeTimer;
+window.addEventListener('resize',()=>{
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>{ drawBar(); drawScatter(); drawLine(); },200);
+});
+
+// ════════════════════════════════
+//  INIT
+// ════════════════════════════════
+updateStats(DATA);
+buildCards();
+// Defer chart drawing until layout is ready
+requestAnimationFrame(()=>{
+  drawBar();
+  drawScatter();
+  drawLine();
+});
+</script>
+
+
+</body></html>
